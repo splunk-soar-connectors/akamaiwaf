@@ -18,7 +18,6 @@ from phantom.base_connector import BaseConnector
 # Usage of the consts file is recommended
 from akamaiwaf_consts import *
 
-
 try:
     from urllib import quote, unquote
 except:
@@ -828,7 +827,7 @@ class AkamaiNetworkListsConnector(BaseConnector):
         else:
             return action_result.set_status(
                 phantom.APP_ERROR,
-                f"Please provide valid input for client list entries action, either 'append' or 'delete'",
+                "Please provide valid input for client list entries action, either 'append' or 'delete'",
             )
 
         endpoint = AKAMAI_CLIENT_LIST_ENTRIES_ENDPOINT.format(list_id)
