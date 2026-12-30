@@ -16,7 +16,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # Usage of the consts file is recommended
-from akamaiwaf_consts import *
+import akamaiwaf_consts as consts
 
 try:
     from urllib import quote, unquote
@@ -55,18 +55,18 @@ class AkamaiNetworkListsConnector(BaseConnector):
             try:
                 if not float(parameter).is_integer():
                     return action_result.set_status(
-                        phantom.APP_ERROR, VALID_INTEGER_MSG.format(key)
+                        phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key)
                     ), None
 
                 parameter = int(parameter)
             except:
                 return action_result.set_status(
-                    phantom.APP_ERROR, VALID_INTEGER_MSG.format(key)
+                    phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key)
                 ), None
 
             if parameter < 0:
                 return action_result.set_status(
-                    phantom.APP_ERROR, NON_NEGATIVE_INTEGER_MSG.format(key)
+                    phantom.APP_ERROR, consts.NON_NEGATIVE_INTEGER_MSG.format(key)
                 ), None
 
         return phantom.APP_SUCCESS, parameter
@@ -85,30 +85,30 @@ class AkamaiNetworkListsConnector(BaseConnector):
                     error_code = e.args[0]
                     error_message = e.args[1]
                 elif len(e.args) == 1:
-                    error_code = ERROR_CODE_MSG
+                    error_code = consts.ERROR_CODE_MSG
                     error_message = e.args[0]
             else:
-                error_code = ERROR_CODE_MSG
-                error_message = ERROR_MSG_UNAVAILABLE
+                error_code = consts.ERROR_CODE_MSG
+                error_message = consts.ERROR_MSG_UNAVAILABLE
         except:
-            error_code = ERROR_CODE_MSG
-            error_message = ERROR_MSG_UNAVAILABLE
+            error_code = consts.ERROR_CODE_MSG
+            error_message = consts.ERROR_MSG_UNAVAILABLE
 
         try:
             error_message = error_message
         except TypeError:
-            error_message = TYPE_ERROR_MSG
+            error_message = consts.TYPE_ERROR_MSG
         except:
-            error_message = ERROR_MSG_UNAVAILABLE
+            error_message = consts.ERROR_MSG_UNAVAILABLE
 
         try:
-            if error_code in ERROR_CODE_MSG:
+            if error_code in consts.ERROR_CODE_MSG:
                 error_text = f"Error Message: {error_message}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_message}"
         except:
-            self.debug_print(PARSE_ERROR_MSG)
-            error_text = PARSE_ERROR_MSG
+            self.debug_print(consts.PARSE_ERROR_MSG)
+            error_text = consts.PARSE_ERROR_MSG
 
         return error_text
 
@@ -261,7 +261,7 @@ class AkamaiNetworkListsConnector(BaseConnector):
 
         # make rest call
         ret_val, _response = self._make_rest_call(
-            f"{AKAMAI_API_PATH}{AKAMAI_NETWORK_LIST_ENDPOINT}",
+            f"{consts.AKAMAI_API_PATH}{consts.AKAMAI_NETWORK_LIST_ENDPOINT}",
             action_result,
             params=None,
             headers=None,
@@ -294,7 +294,9 @@ class AkamaiNetworkListsConnector(BaseConnector):
         if param.get("search"):
             params["search"] = param.get("search")
 
-        endpoint = AKAMAI_API_PATH + self._process_parameters(AKAMAI_NETWORK_LIST_ENDPOINT, params)
+        endpoint = consts.AKAMAI_API_PATH + self._process_parameters(
+            consts.AKAMAI_NETWORK_LIST_ENDPOINT, params
+        )
 
         # make rest call
         ret_val, response = self._make_rest_call(endpoint, action_result, params=None, headers=None)
@@ -329,8 +331,8 @@ class AkamaiNetworkListsConnector(BaseConnector):
         for networklist in param_networklistid:
             # Format the URI
             network_list_id = self._encode_path_segment(networklist)
-            endpoint = AKAMAI_API_PATH + self._process_parameters(
-                f"{AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}", params
+            endpoint = consts.AKAMAI_API_PATH + self._process_parameters(
+                f"{consts.AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}", params
             )
 
             # make rest call
@@ -368,9 +370,9 @@ class AkamaiNetworkListsConnector(BaseConnector):
 
             network_list_id = self._encode_path_segment(param.get("networklistid"))
             endpoint = self._process_parameters(
-                f"{AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/elements", params
+                f"{consts.AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/elements", params
             )
-            endpoint = AKAMAI_API_PATH + endpoint
+            endpoint = consts.AKAMAI_API_PATH + endpoint
 
             # make rest call
             ret_val, response = self._make_rest_call(
@@ -384,8 +386,8 @@ class AkamaiNetworkListsConnector(BaseConnector):
                 data["list"].append(element)
 
             network_list_id = self._encode_path_segment(param.get("networklistid"))
-            endpoint = f"{AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/append"
-            endpoint = AKAMAI_API_PATH + endpoint
+            endpoint = f"{consts.AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/append"
+            endpoint = consts.AKAMAI_API_PATH + endpoint
 
             # make rest call
             ret_val, response = self._make_rest_call(
@@ -419,9 +421,9 @@ class AkamaiNetworkListsConnector(BaseConnector):
 
             network_list_id = self._encode_path_segment(param.get("networklistid"))
             endpoint = self._process_parameters(
-                f"{AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/elements", params
+                f"{consts.AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/elements", params
             )
-            endpoint = AKAMAI_API_PATH + endpoint
+            endpoint = consts.AKAMAI_API_PATH + endpoint
 
             # make rest call
             ret_val, response = self._make_rest_call(
@@ -434,8 +436,8 @@ class AkamaiNetworkListsConnector(BaseConnector):
             # Need to get the list of items before we can remove them. We also need other data to be able to update the network list.
             # Format the URI
             network_list_id = self._encode_path_segment(param.get("networklistid"))
-            endpoint = f"{AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}"
-            endpoint = AKAMAI_API_PATH + endpoint
+            endpoint = f"{consts.AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}"
+            endpoint = consts.AKAMAI_API_PATH + endpoint
 
             # make rest call
             ret_val, response = self._make_rest_call(
@@ -500,10 +502,10 @@ class AkamaiNetworkListsConnector(BaseConnector):
             ip_data.append(ip)
 
         type = param.get("type")
-        if type not in TYPE_VALUE_LIST:
+        if type not in consts.TYPE_VALUE_LIST:
             return action_result.set_status(
                 phantom.APP_ERROR,
-                f"Please provide valid input from {TYPE_VALUE_LIST} in 'type' action parameter",
+                f"Please provide valid input from {consts.TYPE_VALUE_LIST} in 'type' action parameter",
             )
 
         data = {
@@ -513,7 +515,7 @@ class AkamaiNetworkListsConnector(BaseConnector):
             "list": ip_data,
         }
 
-        endpoint = f"{AKAMAI_API_PATH}{AKAMAI_NETWORK_LIST_ENDPOINT}"
+        endpoint = f"{consts.AKAMAI_API_PATH}{consts.AKAMAI_NETWORK_LIST_ENDPOINT}"
 
         # make rest call
         ret_val, response = self._make_rest_call(
@@ -533,8 +535,8 @@ class AkamaiNetworkListsConnector(BaseConnector):
 
         # Access action parameters passed in the 'param' dictionary
         network_list_id = self._encode_path_segment(param.get("networklistid"))
-        endpoint = f"{AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/details"
-        endpoint = AKAMAI_API_PATH + endpoint
+        endpoint = f"{consts.AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/details"
+        endpoint = consts.AKAMAI_API_PATH + endpoint
         data = {"name": param.get("name"), "description": param.get("description")}
 
         # make rest call
@@ -557,8 +559,8 @@ class AkamaiNetworkListsConnector(BaseConnector):
         # Access action parameters passed in the 'param' dictionary
 
         network_list_id = self._encode_path_segment(param.get("networklistid"))
-        endpoint = f"{AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}"
-        endpoint = AKAMAI_API_PATH + endpoint
+        endpoint = f"{consts.AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}"
+        endpoint = consts.AKAMAI_API_PATH + endpoint
 
         # make rest call
         ret_val, response = self._make_rest_call(
@@ -599,17 +601,15 @@ class AkamaiNetworkListsConnector(BaseConnector):
             data["notification"] = notificationEmails
 
         environment = param.get("environment")
-        if environment not in ENVIRONMENT_VALUE_LIST:
+        if environment not in consts.ENVIRONMENT_VALUE_LIST:
             return action_result.set_status(
                 phantom.APP_ERROR,
-                f"Please provide valid input from {ENVIRONMENT_VALUE_LIST} in 'environment' action parameter",
+                f"Please provide valid input from {consts.ENVIRONMENT_VALUE_LIST} in 'environment' action parameter",
             )
 
         network_list_id = self._encode_path_segment(param.get("networklistid"))
-        endpoint = (
-            f"{AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/environments/{environment}/activate"
-        )
-        endpoint = AKAMAI_API_PATH + endpoint
+        endpoint = f"{consts.AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/environments/{environment}/activate"
+        endpoint = consts.AKAMAI_API_PATH + endpoint
 
         # make rest call
         ret_val, response = self._make_rest_call(
@@ -629,17 +629,15 @@ class AkamaiNetworkListsConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         environment = param.get("environment")
-        if environment not in ENVIRONMENT_VALUE_LIST:
+        if environment not in consts.ENVIRONMENT_VALUE_LIST:
             return action_result.set_status(
                 phantom.APP_ERROR,
-                f"Please provide valid input from {ENVIRONMENT_VALUE_LIST} in 'environment' action parameter",
+                f"Please provide valid input from {consts.ENVIRONMENT_VALUE_LIST} in 'environment' action parameter",
             )
 
         network_list_id = self._encode_path_segment(param.get("networklistid"))
-        endpoint = (
-            f"{AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/environments/{environment}/status"
-        )
-        endpoint = AKAMAI_API_PATH + endpoint
+        endpoint = f"{consts.AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/environments/{environment}/status"
+        endpoint = consts.AKAMAI_API_PATH + endpoint
 
         # make rest call
         ret_val, response = self._make_rest_call(endpoint, action_result, params=None, headers=None)
@@ -659,17 +657,17 @@ class AkamaiNetworkListsConnector(BaseConnector):
         params = {"extended": param.get("extended", False)}
 
         ret_val, syncpoint = self._validate_integer(
-            action_result, param.get("syncpoint"), SYNCPOINT_KEY
+            action_result, param.get("syncpoint"), consts.SYNCPOINT_KEY
         )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
         network_list_id = self._encode_path_segment(param.get("networklistid"))
         endpoint = self._process_parameters(
-            f"{AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/sync-points/{syncpoint}/history",
+            f"{consts.AKAMAI_NETWORK_LIST_ENDPOINT}/{network_list_id}/sync-points/{syncpoint}/history",
             params,
         )
-        endpoint = AKAMAI_API_PATH + endpoint
+        endpoint = consts.AKAMAI_API_PATH + endpoint
 
         # make rest call
         ret_val, response = self._make_rest_call(endpoint, action_result, params=None, headers=None)
@@ -687,12 +685,12 @@ class AkamaiNetworkListsConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         ret_val, activationid = self._validate_integer(
-            action_result, param.get("activationid"), ACTIVATIONID_KEY
+            action_result, param.get("activationid"), consts.ACTIVATIONID_KEY
         )
         if phantom.is_fail(ret_val):
             return action_result.get_status()
 
-        endpoint = f"{AKAMAI_API_PATH}{AKAMAI_ACTIVATIONS_ENDPOINT}/{activationid}"
+        endpoint = f"{consts.AKAMAI_API_PATH}{consts.AKAMAI_ACTIVATIONS_ENDPOINT}/{activationid}"
 
         # make rest call
         ret_val, response = self._make_rest_call(endpoint, action_result, params=None, headers=None)
@@ -755,7 +753,7 @@ class AkamaiNetworkListsConnector(BaseConnector):
         for clientlist in param_clientlistid:
             # Format the URI
             endpoint = self._process_parameters(
-                AKAMAI_CLIENT_LIST_ENDPOINT.format(clientlist), params
+                consts.AKAMAI_CLIENT_LIST_ENDPOINT.format(clientlist), params
             )
 
             # make rest call
@@ -797,14 +795,14 @@ class AkamaiNetworkListsConnector(BaseConnector):
             data["notificationRecipients"] = notificationEmails
 
         environment = param.get("network")
-        if environment not in ENVIRONMENT_VALUE_LIST:
+        if environment not in consts.ENVIRONMENT_VALUE_LIST:
             return action_result.set_status(
                 phantom.APP_ERROR,
-                f"Please provide valid input from {ENVIRONMENT_VALUE_LIST} in 'environment' action parameter",
+                f"Please provide valid input from {consts.ENVIRONMENT_VALUE_LIST} in 'environment' action parameter",
             )
         data["network"] = environment
 
-        endpoint = AKAMAI_CLIENT_LIST_ACTIVATION_ENDPOINT.format(param.get("listId"))
+        endpoint = consts.AKAMAI_CLIENT_LIST_ACTIVATION_ENDPOINT.format(param.get("listId"))
 
         # make rest call
         ret_val, response = self._make_rest_call(
@@ -830,7 +828,7 @@ class AkamaiNetworkListsConnector(BaseConnector):
                 "Please provide valid input for client list entries action, either 'append' or 'delete'",
             )
 
-        endpoint = AKAMAI_CLIENT_LIST_ENTRIES_ENDPOINT.format(list_id)
+        endpoint = consts.AKAMAI_CLIENT_LIST_ENTRIES_ENDPOINT.format(list_id)
 
         ret_val, response = self._make_rest_call(endpoint, action_result, json=data, method="post")
 
@@ -1025,7 +1023,7 @@ if __name__ == "__main__":
             login_url = AkamaiNetworkListsConnector._get_phantom_base_url() + "/login"
 
             print("Accessing the Login page")
-            r = requests.get(login_url, verify=verify, timeout=DEFAULT_TIMEOUT)
+            r = requests.get(login_url, verify=verify, timeout=consts.DEFAULT_TIMEOUT)
             csrftoken = r.cookies["csrftoken"]
 
             data = dict()
@@ -1039,7 +1037,7 @@ if __name__ == "__main__":
 
             print("Logging into Platform to get the session id")
             r2 = requests.post(
-                login_url, verify=verify, data=data, headers=headers, timeout=DEFAULT_TIMEOUT
+                login_url, verify=verify, data=data, headers=headers, timeout=consts.DEFAULT_TIMEOUT
             )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
