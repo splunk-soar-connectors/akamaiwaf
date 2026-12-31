@@ -15,9 +15,9 @@
         }
     ],
     "license": "Copyright (c) Robert Drouin, 2021-2026",
-    "app_version": "2.2.3",
+    "app_version": "2.2.4",
     "fips_complaint": false,
-    "utctime_updated": "2026-12-31T04:15:24.250544Z",
+    "utctime_updated": "2026-12-31T05:46:14.960546Z",
     "package_name": "phantom_akamainetworklists",
     "python_version": "3.13",
     "main_module": "akamaiwaf_connector.py",

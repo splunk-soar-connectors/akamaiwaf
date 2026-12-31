@@ -1,7 +1,7 @@
 # Akamai WAF
 
 Publisher: Robert Drouin <br>
-Connector Version: 2.2.3 <br>
+Connector Version: 2.2.4 <br>
 Product Vendor: Akamai <br>
 Product Name: Network Lists <br>
 Minimum Product Version: 7.0.0
