@@ -1,4 +1,4 @@
-# File: akamaiwaf_connector.py
+# This source file is akamaiwaf_connector.py.
 #
 # Copyright (c) Robert Drouin, 2021-2026
 #
