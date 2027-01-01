@@ -454,12 +454,10 @@ class AkamaiNetworkListsConnector(BaseConnector):
             # Loop through the parameters passed.
             for item in param_elements:
                 # Index is used to pop the item from the list
-                index = 0
                 # Loop through the current list of addresses
-                for network in networkList:  # nosemgrep
+                for index, network in enumerate(networkList):  # nosemgrep
                     if item == network:
                         networkList.pop(index)
-                    index += 1
 
             # Create the data we are going to update the list details with.
             # All fields here are required for the "Update a network list" API
