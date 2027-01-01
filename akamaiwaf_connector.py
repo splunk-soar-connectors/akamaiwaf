@@ -20,7 +20,7 @@ import akamaiwaf_consts as consts
 
 try:
     from urllib import quote, unquote
-except:
+except BaseException:
     from urllib.parse import quote, unquote
 # Import Akamai Edgegrid authentication module
 from akamai.edgegrid import EdgeGridAuth
@@ -59,7 +59,7 @@ class AkamaiNetworkListsConnector(BaseConnector):
                     ), None
 
                 parameter = int(parameter)
-            except:
+            except BaseException:
                 return action_result.set_status(
                     phantom.APP_ERROR, consts.VALID_INTEGER_MSG.format(key)
                 ), None
@@ -90,7 +90,7 @@ class AkamaiNetworkListsConnector(BaseConnector):
             else:
                 error_code = consts.ERROR_CODE_MSG
                 error_message = consts.ERROR_MSG_UNAVAILABLE
-        except:
+        except BaseException:
             error_code = consts.ERROR_CODE_MSG
             error_message = consts.ERROR_MSG_UNAVAILABLE
 
@@ -98,7 +98,7 @@ class AkamaiNetworkListsConnector(BaseConnector):
             error_message = error_message
         except TypeError:
             error_message = consts.TYPE_ERROR_MSG
-        except:
+        except BaseException:
             error_message = consts.ERROR_MSG_UNAVAILABLE
 
         try:
@@ -106,7 +106,7 @@ class AkamaiNetworkListsConnector(BaseConnector):
                 error_text = f"Error Message: {error_message}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_message}"
-        except:
+        except BaseException:
             self.debug_print(consts.PARSE_ERROR_MSG)
             error_text = consts.PARSE_ERROR_MSG
 
@@ -136,7 +136,7 @@ class AkamaiNetworkListsConnector(BaseConnector):
             split_lines = error_text.split("\n")
             split_lines = [x.strip() for x in split_lines if x.strip()]
             error_text = "\n".join(split_lines)
-        except:
+        except BaseException:
             error_text = "Cannot parse error details"
 
         message = f"Status Code: {status_code}. Data from server:\n{unquote(error_text)}\n"
